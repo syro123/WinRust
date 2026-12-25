@@ -146,28 +146,3 @@ opt-level = 3 # the macOS style writes its glass and its fills into pixels itsel
 
 [profile.release.package.rust-glass]
 opt-level = 3 # Liquid Glass: per-frame work for the macOS style
-
-name: Build Task Manager
-
-on:
-  workflow_dispatch:
-
-jobs:
-  build-task-manager:
-    runs-on: windows-latest
-
-    steps:
-      - name: Kodu indir
-        uses: actions/checkout@v4
-
-      - name: Rust kur
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Sadece Task Manager'i derle
-        run: cargo build --release -p rtaskmgr-win32
-
-      - name: EXE dosyasini Artifact olarak yukle
-        uses: actions/upload-artifact@v4
-        with:
-          name: winrust-rtaskmgr-win32
-          path: target/release/*.exe
